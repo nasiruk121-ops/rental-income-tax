@@ -35,13 +35,13 @@ export interface Payment {
 }
 
 export interface Notification {
+  userId: string;
   id: string;
   title: string;
   message: string;
   date: string;
-  type: 'payment' | 'maintenance' | 'general';
+  type: 'info' | 'success' | 'warning';
   read: boolean;
-  userId: string;
 }
 
 export interface MaintenanceRequest {

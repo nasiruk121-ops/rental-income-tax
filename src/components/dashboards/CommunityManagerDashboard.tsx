@@ -91,52 +91,153 @@ const CommunityManagerDashboard: React.FC<CommunityManagerDashboardProps> = ({ a
   return (
     <div className="min-h-screen bg-gray-50 p-4 pb-20">
       <div className="max-w-md mx-auto">
-        {/* Header */}
-        <div className="flex items-center justify-between mb-6">
-          <div className="flex items-center space-x-3">
-            <div className="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center">
-              <div className="w-6 h-6 bg-white rounded-full"></div>
-            </div>
-            <div>
-              <h1 className="text-lg font-semibold">Dashboard</h1>
-              <p className="text-sm text-gray-600">2023-2024-2025</p>
-            </div>
-          </div>
-          <div className="text-right">
-            <p className="text-lg font-bold text-green-600">${totalRevenue}</p>
-            <p className="text-sm text-gray-600">Total Revenue</p>
-          </div>
-        </div>
+      {/* Header */}
+<div className="flex items-center justify-between mb-6">
+  {/* Left Section */}
+  <div className="flex items-center space-x-3">
+    {/* Profile Icon */}
+    <div className="w-10 h-10 bg-red-500 rounded-full flex items-center justify-center">
+      <div className="w-6 h-6 bg-white rounded-full"></div>
+    </div>
 
-        {/* Stats Overview */}
-        <div className="grid grid-cols-3 gap-3 mb-6">
-          <div className="bg-white rounded-xl p-4 text-center">
-            <div className="w-8 h-8 bg-blue-100 rounded-full flex items-center justify-center mx-auto mb-2">
-              <Home className="text-blue-600" size={16} />
-            </div>
-            <p className="text-lg font-bold text-gray-900">{totalProperties}</p>
-            <p className="text-xs text-gray-600">Properties</p>
-          </div>
-          
-          <div className="bg-white rounded-xl p-4 text-center">
-            <div className="w-8 h-8 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-2">
-              <DollarSign className="text-green-600" size={16} />
-            </div>
-            <p className="text-lg font-bold text-gray-900">${totalRevenue}</p>
-            <p className="text-xs text-gray-600">Revenue</p>
-          </div>
-          
-          <div className="bg-white rounded-xl p-4 text-center">
-            <div className="w-8 h-8 bg-red-100 rounded-full flex items-center justify-center mx-auto mb-2">
-              <AlertCircle className="text-red-600" size={16} />
-            </div>
-            <p className="text-lg font-bold text-gray-900">{overduePayments}</p>
-            <p className="text-xs text-gray-600">Overdue</p>
-          </div>
-        </div>
+    {/* Username + Dashboard */}
+    <div>
+      <h1 className="text-lg font-semibold text-blue-700">username</h1>
+
+    </div>
+    
+  </div>
+
+  {/* Right Section - Notification */}
+  <div className="relative">
+    <svg
+      xmlns="http://www.w3.org/2000/svg"
+      fill="currentColor"
+      viewBox="0 0 24 24"
+      className="w-7 h-7 text-yellow-400"
+    >
+      <path d="M12 2a7 7 0 00-7 7v3.586l-1.707 1.707A1 1 0 004 16h16a1 1 0 00.707-1.707L19 12.586V9a7 7 0 00-7-7zM12 22a3 3 0 01-3-3h6a3 3 0 01-3 3z" />
+    </svg>
+    <span className="absolute -top-1 -right-1 bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+      1
+    </span>
+    
+  </div>
+  
+</div>
+<div><h2 className="text-lg font-bold">Dashboard</h2>
+      <p className="text-sm text-gray-500">community manager</p></div>
+
+
+       {/* Stats Overview */}
+<div className="bg-[#f2f7fc] p-6 rounded-xl">
+  {/* Progress Bars + Balance */}
+  <div className="flex items-center justify-between mb-6">
+    {/* Left: Progress Bars */}
+    <div className="space-y-3">
+      <div className="w-40 h-5 bg-gray-200 rounded-full overflow-hidden">
+        <div className="h-5 bg-red-500 w-3/4"></div>
+      </div>
+      <div className="w-40 h-5 bg-gray-200 rounded-full overflow-hidden">
+        <div className="h-5 bg-orange-400 w-2/3"></div>
+      </div>
+      <div className="w-40 h-5 bg-gray-200 rounded-full overflow-hidden flex">
+        <div className="h-5 bg-blue-600 w-1/2"></div>
+        <div className="h-5 bg-gray-300 flex-1"></div>
+      </div>
+    </div>
+
+    {/* Right: Balance */}
+    <div className="text-center">
+      <p className="text-lg font-semibold">
+        Balance: <span className="text-4xl font-extrabold text-blue-600">70000</span>
+        <span className="ml-1 text-black text-lg font-semibold">XOF</span>
+      </p>
+    </div>
+  </div>
+
+  {/* Properties / Tenants / Paid / Unpaid */}
+  <div className="bg-white rounded-xl p-4 flex justify-around items-center mb-6">
+    <div className="text-center">
+      <p className="text-xs font-semibold text-gray-700">Properties</p>
+      <p className="text-lg font-bold text-blue-600">12</p>
+    </div>
+    <div className="h-6 w-px bg-black"></div>
+    <div className="text-center">
+      <p className="text-xs font-semibold text-gray-700">Tenants</p>
+      <p className="text-lg font-bold text-blue-600">12</p>
+    </div>
+    <div className="h-6 w-px bg-black"></div>
+    <div className="text-center">
+      <p className="text-xs font-semibold text-gray-700">Paid</p>
+      <p className="text-lg font-bold text-blue-600">07</p>
+    </div>
+    <div className="h-6 w-px bg-black"></div>
+    <div className="text-center">
+      <p className="text-xs font-semibold text-gray-700">Unpaid</p>
+      <p className="text-lg font-bold text-blue-600">05</p>
+    </div>
+  </div>
+
+  {/* Calendar */}
+  <div className="text-center">
+    <p className="font-semibold mb-2">calender</p>
+    <button className="bg-blue-600 text-white px-4 py-2 rounded flex items-center justify-center mx-auto">
+      <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 mr-2" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
+      </svg>
+      August 2025
+    </button>
+  </div>
+</div>
+
+
+{/* Owners Section */}
+<div className="space-y-6">
+  {/* Paid Owner */}
+  <div className="bg-white rounded-xl p-4 flex items-center justify-between">
+    <div>
+      <h3 className="font-semibold text-gray-800 mb-3">Paid owner</h3>
+      <div className="flex -space-x-3">
+        {/* Replace these with dynamic images */}
+        <img src="/user1.jpg" alt="owner" className="w-10 h-10 rounded-full border-2 border-white" />
+        <img src="/user2.jpg" alt="owner" className="w-10 h-10 rounded-full border-2 border-white" />
+        <img src="/user3.jpg" alt="owner" className="w-10 h-10 rounded-full border-2 border-white" />
+        <img src="/user4.jpg" alt="owner" className="w-10 h-10 rounded-full border-2 border-white" />
+      </div>
+    </div>
+    <div className="text-right">
+      <p className="text-3xl font-extrabold text-gray-700">
+        7000<span className="text-sm font-semibold">XOF</span>
+      </p>
+    </div>
+  </div>
+
+  {/* Unpaid Owner */}
+  <div className="bg-white rounded-xl p-4 flex items-center justify-between">
+    <div>
+      <h3 className="font-semibold text-gray-800 mb-3">Unpaid owner</h3>
+      <div className="flex -space-x-3">
+        {/* Replace with dynamic images */}
+        <img src="/user1.jpg" alt="owner" className="w-10 h-10 rounded-full border-2 border-white" />
+        <img src="/user2.jpg" alt="owner" className="w-10 h-10 rounded-full border-2 border-white" />
+        <img src="/user3.jpg" alt="owner" className="w-10 h-10 rounded-full border-2 border-white" />
+        <img src="/user4.jpg" alt="owner" className="w-10 h-10 rounded-full border-2 border-white" />
+      </div>
+    </div>
+    <div className="text-right">
+      <p className="text-3xl font-extrabold text-gray-700">
+        14000<span className="text-sm font-semibold">XOF</span>
+      </p>
+      <button className="text-red-500 font-bold mt-2">Request All</button>
+    </div>
+  </div>
+</div>
+
+
 
         {/* Property List with Management Options */}
-        <div className="mb-6">
+        {/* <div className="mb-6">
           <div className="flex items-center justify-between mb-4">
             <h2 className="text-lg font-semibold">Property Management</h2>
             <span className="text-sm text-blue-500">
@@ -205,14 +306,14 @@ const CommunityManagerDashboard: React.FC<CommunityManagerDashboardProps> = ({ a
               </div>
             ))}
           </div>
-        </div>
+        </div> */}
 
         {/* Owner Management Section */}
-        <div className="mb-6">
+        {/* <div className="mb-6">
           <h2 className="text-lg font-semibold mb-4">Owner Management</h2>
           <div className="bg-white rounded-xl p-4">
             <div className="space-y-4">
-              {/* Sample owner data */}
+              
               <div className="flex items-center justify-between">
                 <div className="flex items-center space-x-3">
                   <div className="w-10 h-10 bg-orange-500 rounded-full flex items-center justify-center">
@@ -242,14 +343,14 @@ const CommunityManagerDashboard: React.FC<CommunityManagerDashboardProps> = ({ a
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
 
         {/* History Chart Representation */}
-        <div className="mb-6">
+        {/* <div className="mb-6">
           <h2 className="text-lg font-semibold mb-4">Payment History</h2>
           <div className="bg-white rounded-xl p-4">
             <div className="flex items-end justify-between h-32 mb-4">
-              {/* Simple bar chart representation */}
+              
               <div className="flex items-end space-x-2 h-full">
                 <div className="w-8 bg-blue-200 h-16"></div>
                 <div className="w-8 bg-green-400 h-24"></div>
@@ -286,7 +387,7 @@ const CommunityManagerDashboard: React.FC<CommunityManagerDashboardProps> = ({ a
               </div>
             </div>
           </div>
-        </div>
+        </div> */}
       </div>
     </div>
   );
